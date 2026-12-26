@@ -51,7 +51,10 @@ jobs:
         shell: bash
         run: |
           set -eu
-          for f in dist/snake-{light,dark}.svg; do grep -q '<svg' "$f"; done
+          for f in dist/snake-{light,dark}.svg; do
+            grep -q '<svg' "$f"
+            sed -i 's|</style>|@media(prefers-reduced-motion:reduce){*{animation:none!important}.s,.u{display:none}}</style>|' "$f"
+          done
           dest="$RUNNER_TEMP/output"
           git init -q -b activity "$dest"
           git -C "$dest" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"

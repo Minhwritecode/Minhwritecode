@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+*.png
+*.jpg
+*.jpeg
+*.heic
+!assets/cube-still.png

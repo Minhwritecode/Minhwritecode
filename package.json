@@ -1,0 +1,24 @@
+{
+  "name": "minhwritecode-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild threejs/src/main.mjs --bundle --minify --target=es2020 --outfile=threejs/lab.js",
+    "test": "node tools/test.mjs",
+    "portrait": "node tools/portrait.mjs",
+    "loop": "node tools/loop.mjs",
+    "badges": "node tools/badges.mjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "@fontsource/be-vietnam-pro": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "@napi-rs/canvas": "0.1.80",
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.25.12",
+    "fontkit": "2.0.4",
+    "pngjs": "7.0.0",
+    "simple-icons": "14.15.0"
+  }
+}
