@@ -122,6 +122,19 @@ function frame(now) {
   const w = view.clientWidth,
     h = view.clientHeight;
   const ratio = Math.min(devicePixelRatio || 1, 2, 1300 / Math.max(w, h));
+  // Skip the entire paint, including the clear, when throttling idle motion.
+  if (
+    scene === "cube" &&
+    !turn &&
+    !drag &&
+    !reduced.matches &&
+    now - last < 30 &&
+    Math.round(w * ratio) === view.width &&
+    Math.round(h * ratio) === view.height
+  ) {
+    render();
+    return;
+  }
   if (
     view.width !== Math.round(w * ratio) ||
     view.height !== Math.round(h * ratio)
@@ -139,17 +152,6 @@ function frame(now) {
       size,
       ...angles.city,
     });
-    return;
-  }
-  if (
-    !turn &&
-    !drag &&
-    !reduced.matches &&
-    now - last < 30 &&
-    Math.round(w * ratio) === view.width &&
-    Math.round(h * ratio) === view.height
-  ) {
-    render();
     return;
   }
   if (!reduced.matches) elapsed += Math.max(0, Math.min(50, now - last)) / 1000;
