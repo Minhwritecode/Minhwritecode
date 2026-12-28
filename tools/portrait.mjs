@@ -44,7 +44,7 @@ function characters() {
         Math.pow(Math.max(l - 0.013, 0), 0.69) * (1.03 + 0.1 * (rand() - 0.5)),
       );
       const tone = Math.floor(Math.pow(Math.min(l, 1), 1.58) * 7.98);
-      if (tone) tones[tone] += "M" + i + " " + j + "h1.08v1.06h-1.08z";
+      if (tone) tones[tone] += "M" + i + " " + j + "h1v1h-1z";
       str += glyphs[Math.floor(density * (glyphs.length - 1))];
     }
     const start = str.search(/\S/),
@@ -60,89 +60,251 @@ function characters() {
   return `<g id="light" transform="translate(0 -1) scale(4.207 6.15)">${shade}</g><g id="type" font-family="Courier New,DejaVu Sans Mono,monospace" font-weight="bold" font-size="7.05" xml:space="preserve">${rows}</g>`;
 }
 const text = characters();
-function hero(mobile) {
-  const w = mobile ? 760 : 1440,
-    h = mobile ? 650 : 544;
-  const px = mobile ? 289 : 779,
-    py = mobile ? -8 : -48,
-    k = mobile ? 0.83 : 1.06;
-  const cx = mobile ? 551 : 1093;
+function hero(mobile, dark, vi) {
+  const w = mobile ? 820 : 1440,
+    h = mobile ? 616 : 542;
+  const x = mobile ? 40 : 72,
+    cx = mobile ? 625 : 1086,
+    cy = mobile ? 230 : 258;
+  const scale = mobile ? 0.61 : 0.899,
+    radius = mobile ? 180 : 267;
+  const c = dark
+    ? {
+        bg: "#132944",
+        wash: "#233961",
+        halo: "#216066",
+        paper: "#152942",
+        edge: "#385875",
+        text: "#f1f8ff",
+        sub: "#c7e1ff",
+        accent: "#62f6d5",
+        dot: "#a99aff",
+        blue: "#569eff",
+        lines: "#a1e2ff",
+        wave: "#233b66",
+        far: "#2b5070",
+        city: "#41678a",
+        gold: "#ffcf76",
+        sun: "#ff9581",
+        path: "#84c9ff",
+        orb: "#aebeff",
+        hot: "#bcafff",
+      }
+    : {
+        bg: "#f6fcff",
+        wash: "#e1edff",
+        halo: "#9ef3ee",
+        paper: "#f3f9ff",
+        edge: "#cadfed",
+        text: "#10254b",
+        sub: "#294164",
+        accent: "#006e77",
+        dot: "#755ae4",
+        blue: "#3578eb",
+        lines: "#327cb0",
+        wave: "#e2edff",
+        far: "#d1e3f7",
+        city: "#b8d7f3",
+        gold: "#f4a62f",
+        sun: "#ff7965",
+        path: "#569bdd",
+        orb: "#7066df",
+        hot: "#865bda",
+      };
+  const p = (d, fill, more = "") => `<path d="${d}" fill="${fill}" ${more}/>`;
+  const line = (d, color, thick, opts = "") =>
+    p(
+      d,
+      "none",
+      `stroke="${color}" stroke-width="${thick}" stroke-linecap="round" stroke-linejoin="round" ${opts}`,
+    );
+  const ring = (r, stroke, attr = "") =>
+    `<circle r="${r}" fill="none" stroke="${stroke}" ${attr}/>`;
+  function cube(x, y, size, delay, rot) {
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${size / 36})"><g class="float" style="animation-delay:${delay}s"><path fill="#a5fff1" d="M0-20 18-10 0 0-18-10Z"/><path fill="url(#left)" d="M-18-10 0 0V21L-18 11Z"/><path fill="url(#right)" d="M18-10 0 0V21L18 11Z"/><path fill="none" stroke="#e3ffff" stroke-width="1" d="M-18-10 0 0 18-10M0 0V21"/></g></g>`;
+  }
   let body = `<defs>
- <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#070e19"/><stop offset=".48" stop-color="#0a1627"/><stop offset="1" stop-color="#07121e"/></linearGradient>
- <radialGradient id="lit"><stop stop-color="#22416b" stop-opacity=".55"/><stop offset="1" stop-color="#0e203a" stop-opacity="0"/></radialGradient>
- <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="115" y1="60" x2="480" y2="470"><stop stop-color="#52598f"/><stop offset=".43" stop-color="#b7caff"/><stop offset=".67" stop-color="#affdff"/><stop offset="1" stop-color="#45e3ce"/></linearGradient>
- <linearGradient id="shade" x1="0" x2="0" y2="1"><stop offset=".72" stop-color="#07121e" stop-opacity="0"/><stop offset="1" stop-color="#07121e"/></linearGradient>
- <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#789fd2" opacity=".23"/></pattern>
- <clipPath id="frame"><rect width="${w}" height="${h}" rx="26"/></clipPath>
- <clipPath id="sweep"><rect class="scan" width="640" y="-100" height="95"/></clipPath>
+ <linearGradient id="bg" x2=".95" y2=".35"><stop stop-color="${c.bg}"/><stop offset="1" stop-color="${c.wash}"/></linearGradient>
+ <radialGradient id="sky"><stop stop-color="${c.halo}" stop-opacity=".94"/><stop offset="1" stop-color="${c.halo}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="80" y1="30" x2="421" y2="518"><stop stop-color="#979cfa"/><stop offset=".43" stop-color="#f1f4ff"/><stop offset=".78" stop-color="#83f9ff"/><stop offset="1" stop-color="#5ff2c8"/></linearGradient>
+ <linearGradient id="left" x2="0" y2="1"><stop stop-color="#4feddf"/><stop offset="1" stop-color="#00b6c8"/></linearGradient>
+ <linearGradient id="right" x2="0" y2="1"><stop stop-color="#747aff"/><stop offset="1" stop-color="#4247c0"/></linearGradient>
+ <linearGradient id="disc" x1=".21" y1="0" x2=".87" y2=".9"><stop stop-color="#453a92"/><stop offset=".42" stop-color="#1d3464"/><stop offset=".74" stop-color="#125367"/><stop offset="1" stop-color="#178389"/></linearGradient>
+ <linearGradient id="sun" x1="0" x2="0" y2="1"><stop stop-color="${c.gold}"/><stop offset="1" stop-color="${c.sun}"/></linearGradient>
+ <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.3" fill="${c.lines}" opacity=".28"/></pattern>
+ <clipPath id="frame"><rect width="${w}" height="${h}" rx="30"/></clipPath>
+ <clipPath id="photo"><circle cx="${cx}" cy="${cy}" r="${radius - 14}"/></clipPath>
+ <clipPath id="sweep"><rect class="scan" width="655" y="-127" height="100"/></clipPath>
  ${text}
  </defs>
  <style>
- @keyframes line{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(750px)}}
- @keyframes cursor{0%,42%,100%{opacity:1}51%,89%{opacity:.15}}
- @keyframes spark{0%,100%{opacity:.22}50%{opacity:1}}
- @media(prefers-reduced-motion:no-preference){.scan{animation:line 7s cubic-bezier(.42,.18,.58,.78) infinite}.cursor{animation:cursor 2s infinite}.spark{animation:spark 4s ease-in-out infinite}}
+ @keyframes orbit{to{transform:rotate(360deg)}}
+ @keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+ @keyframes light{0%,100%{opacity:.43}50%{opacity:1}}
+ @keyframes breeze{from{stroke-dashoffset:0}to{stroke-dashoffset:-126}}
+ @keyframes scan{0%,18%{transform:translateY(0)}87%,100%{transform:translateY(788px)}}
+ @media(prefers-reduced-motion:no-preference){
+ .revolve{animation:orbit 37s linear infinite}.rev{animation:orbit 29s linear infinite reverse}
+ .float{animation:rise 4.6s ease-in-out infinite}.spark{animation:light 3.8s ease-in-out infinite}
+ .water{animation:breeze 11s linear infinite}.scan{animation:scan 9s ease-in-out infinite}
+ }
  </style>
- <g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#bg)"/><ellipse cx="${cx}" cy="220" rx="530" ry="550" fill="url(#lit)"/><rect x="${mobile ? 350 : 640}" width="840" height="600" fill="url(#dots)"/>
- <g stroke="#8ab6ec" opacity=".22" fill="none"><circle cx="${cx}" cy="238" r="${mobile ? 205 : 265}" stroke-dasharray="4 14"/><circle cx="${cx}" cy="238" r="${mobile ? 235 : 296}"/><circle cx="${cx}" cy="238" r="${mobile ? 243 : 304}" stroke-dasharray="1 7" stroke-width="4"/></g>`;
-  for (let i = 0; i < (mobile ? 55 : 120); i++) {
-    const x = rand() * w,
-      y = rand() * h;
-    if (x < (mobile ? 380 : 680)) continue;
-    body += `<circle cx="${Math.floor(x)}" cy="${Math.floor(y)}" r="${(rand() * 1.45 + 0.35).toFixed(1)}" opacity="${rand().toFixed(2)}" fill="#9ddeff"/>`;
+ <g clip-path="url(#frame)">
+ <rect width="100%" height="100%" fill="url(#bg)"/>
+ <ellipse cx="${cx}" cy="${cy}" rx="${radius * 1.9}" ry="${radius * 1.9}" fill="url(#sky)"/>
+ <rect x="${mobile ? 396 : 652}" width="850" height="${h}" fill="url(#dots)"/>
+ <g transform="translate(${cx} ${cy})">
+ ${ring(radius + 29, c.lines, 'stroke-width="1.4" opacity=".33"')}
+ ${ring(radius - 4, c.lines, 'stroke-width="1.6" opacity=".58"')}
+ <g class="revolve">${ring(radius + 12, c.orb, 'stroke-width="3" stroke-dasharray="1 12" opacity=".6"')}<circle cx="${radius + 29}" r="6" fill="${c.dot}"/><circle cx="-${radius + 29}" r="7" fill="${c.blue}"/></g>
+ <g class="rev">${ring(radius - 4, c.accent, 'stroke-width="4" stroke-dasharray="145 177 23 180" opacity=".76"')}</g>
+ </g>
+ <g clip-path="url(#photo)"><circle cx="${cx}" cy="${cy}" r="${radius}" fill="url(#disc)"/>
+ <rect x="${cx - radius}" width="${radius * 2}" height="610" fill="url(#dots)" opacity=".65"/>
+ <g transform="translate(${cx - 312 * scale} ${cy - 300 * scale}) scale(${scale})">
+ <use xlink:href="#light" fill="#aefff9"/><use xlink:href="#type" fill="url(#ink)"/>
+ <g clip-path="url(#sweep)" opacity=".76"><use xlink:href="#type" fill="#ffffff"/></g></g></g>`;
+  // A low waterfront skyline keeps the portrait readable at small sizes.
+  const bx = mobile ? -0.02 : 0.046,
+    sy = mobile ? 1.15 : 1,
+    oy = mobile ? 5 : 0;
+  body += `<g transform="translate(${w * bx} ${oy}) scale(${mobile ? 0.87 : 1} ${sy})">`;
+  body += `<circle cx="725" cy="449" r="44" fill="url(#sun)" opacity=".93"/>`;
+  body += p(
+    "M-90 482L26 451 63 464 119 449 162 474 269 451 359 472 416 453 473 480 577 464 623 476 713 448 812 480 1040 435 1550 478V600H-90Z",
+    c.far,
+  );
+  let skyline = "";
+  for (let i = -4; i < 84; i++) {
+    const ix = 20 * i;
+    const ht = 17 + Math.abs(Math.cos(i * 3.731) * Math.sin(i * 0.921)) * 47;
+    if (ix > 570 && ix < 760) continue;
+    skyline += `M${ix} 503v-${Math.round(ht)}h${14 + ((i + 6) % 8)}V503z`;
   }
-  body += `<g transform="translate(${px} ${py}) scale(${k})">
- <use xlink:href="#light" fill="#94ffee"/><use xlink:href="#type" fill="url(#ink)"/>
- <g clip-path="url(#sweep)"><use xlink:href="#type" fill="#e3fffb"/></g></g>
- <rect width="${w}" height="${mobile ? 520 : h}" fill="url(#shade)"/>`;
-  if (mobile) body += '<path fill="#07121e" d="M0 518H760V650H0Z"/>';
-  const x = mobile ? 39 : 76;
-  body += mark(x, mobile ? 45 : 57, 1.02);
+  body += p(skyline, c.city);
+  body += p(
+    "M65 506v-59h17v-16h6v-15h3v15h8v16h11v59M536 503v-73l19-14v87M561 503v-48h9v-27h10v75M997 503v-26l12-19v-15l21-14v74M1297 508v-78h13v-18h6v18h6v78",
+    c.city,
+  );
+  body += p("M-100 496H1560V600H-100Z", c.wave);
+  body += line("M-85 499H1540", c.path, 2, 'opacity=".68"');
+  // The undulating yellow spans echo Da Nang’s Dragon Bridge.
+  for (let j = 0; j < 5; j++) {
+    const ix = 40 + 112 * j;
+    body += line(
+      `M${ix} 493Q${ix + 58} ${417 - 8 * Math.sin((Math.PI * j) / 4)} ${ix + 112} 493`,
+      c.gold,
+      5,
+    );
+    body += line(`M${ix + 12} 493Q${ix + 62} 441 ${ix + 110} 493`, c.gold, 2.1);
+    body += line(`M${ix} 489v14`, c.path, 6);
+  }
+  body += line(
+    "M576 471Q609 509 643 465L660 454 673 455 682 464 665 466 651 471",
+    c.gold,
+    5,
+  );
+  body += line(
+    "M610 486L636 458 653 455 641 444 661 452 679 452 690 461 678 461",
+    c.gold,
+    3,
+  );
+  body += line("M-91 491H729", dark ? "#aacfff" : "#357598", 3.2);
+  for (let i = 0; i < 3; i++)
+    body += line(
+      "M-96 " + (507 + i * 11) + "h1680",
+      c.path,
+      2,
+      `class="water" stroke-dasharray="21 8 42 33 8 14" opacity="${0.52 - i * 0.11}" style="animation-delay:-${i * 3}s"`,
+    );
+  body += "</g>";
+  body += mobile
+    ? cube(485, 90, 44, -1, -9) + cube(744, 388, 56, -3, 16)
+    : cube(817, 135, 59, -1.5, -15) +
+      cube(1325, 397, 80, -3, 12) +
+      cube(1360, 103, 33, -2, 14);
+  for (const [i, j, r] of mobile
+    ? [
+        [485, 273, 9],
+        [770, 84, 7],
+        [459, 329, 8],
+      ]
+    : [
+        [727, 89, 12],
+        [801, 316, 16],
+        [1325, 219, 9],
+        [1227, 62, 9],
+        [1400, 286, 14],
+      ]) {
+    body += `<g transform="translate(${i} ${j})"><path class="spark" fill="${c.hot}" d="M0 -${r}Q1 -1 ${r} 0Q1 1 0 ${r}Q-1 1 -${r} 0Q-1 -1 0 -${r}" style="animation-delay:-${r * 0.3}s"/></g>`;
+  }
+  const brandMark = mark(x, mobile ? 54 : 56, 1.02);
+  body += dark
+    ? brandMark
+    : brandMark
+        .replace("#d3fcff", "#55c6f0")
+        .replace("#51f5d9", "#00baa9")
+        .replace("#8989ff", "#665de6")
+        .replace("#07111c", c.bg);
   body += label(
     "MINHWRITECODE",
-    x + 55,
-    mobile ? 76 : 88,
-    22,
-    "#ccddf0",
+    x + 53,
+    mobile ? 85 : 87,
+    mobile ? 23 : 22,
+    c.sub,
     mono,
-    3.1,
+    2.7,
   );
-  const titleY = mobile ? 238 : 255,
-    sz = mobile ? 98 : 154;
-  body += label("Michael", x - 8, titleY, sz, "#f0f7ff", sans, -sz * 0.065);
-  body += `<rect class="cursor" x="${x + sz * 3.65}" y="${titleY - sz * 0.104}" width="${sz * 0.39}" height="${sz * 0.104}" fill="#51f5d9" rx="2"/>`;
+  const y = mobile ? 228 : 243,
+    sz = mobile ? (vi ? 76 : 92) : vi ? 132 : 157;
+  const name = vi ? "Tiến Minh" : "Michael";
+  body += label(name, x - 7, y, sz, c.text, sans, -0.061 * sz);
+  const width = name
+    .split("")
+    .map((ch) => {
+      const code = ch.codePointAt(0);
+      return (
+        sans.find((f) => f.hasGlyphForCodePoint(code)).glyphForCodePoint(code)
+          .advanceWidth /
+          1000 -
+        0.061
+      );
+    })
+    .reduce((a, b) => a + b, 0);
+  body += `<circle class="spark" cx="${x + width * sz + sz * 0.126}" cy="${y - sz * 0.09}" r="${sz * 0.095}" fill="${c.dot}"/>`;
+  const title = vi ? "Lập trình viên fullstack" : "Fullstack Developer";
   body += label(
-    "Đinh Trần Tiến Minh",
+    title,
     x,
-    mobile ? 300 : 328,
-    mobile ? 32 : 44,
-    "#66f3dc",
+    mobile ? 297 : 324,
+    mobile ? (vi ? 33 : 36) : 52,
+    c.accent,
     medium,
-    -1,
+    -(mobile ? 1 : 2),
   );
+  const row = mobile ? 383 : 387;
+  body += `<g transform="translate(${x + 11} ${row - 9})" stroke="${c.blue}" fill="none" stroke-width="2.8"><path d="M0 14 Q-12 1 -11 -4 A11 11 0 0 1 11 -4 Q12 1 0 14Z"/><circle cy="-4" r="3.5"/></g>`;
   body += label(
-    "Mobile & Web Developer",
-    x,
-    mobile ? 362 : 391,
-    mobile ? 30 : 36,
-    "#d9e6f8",
+    vi ? "Đà Nẵng, Việt Nam" : "Da Nang, Vietnam",
+    x + 37,
+    row,
+    mobile ? 24 : 28,
+    c.sub,
     medium,
-    -0.8,
+    -0.6,
   );
-  const y = mobile ? 565 : 468;
-  body += `<g transform="translate(${x + 12} ${y - 8})" stroke="#54e8d3" fill="none" stroke-width="2.6"><path d="M0 14 Q-12 1 -11 -4 A11 11 0 0 1 11 -4 Q12 1 0 14Z"/><circle cy="-4" r="3.5"/></g>`;
-  body += label("Đà Nẵng, Việt Nam", x + 40, y, 25, "#b2c4de", medium, -0.5);
+  const offset = mobile ? 269 : 307;
   body +=
-    `<circle cx="${x + 293}" cy="${y - 8}" r="3.2" fill="#7386a8"/>` +
-    label("VKU", x + 316, y, 25, "#b2c4de", mono, 1.5);
-  body += `<g fill="none" stroke="#63e9da" stroke-width="2" opacity=".8"><path d="M${w - 64} 51h20v20m-20 ${h - 122}h20v-20"/><path class="spark" d="M${w - 80} ${mobile ? 333 : 263}h22m-11 -11v22"/></g></g>`;
-  return base(
-    w,
-    h,
-    "Đinh Trần Tiến Minh (Michael) • Mobile &amp; Web Developer in Đà Nẵng, Việt Nam",
-    body,
-  );
+    `<circle cx="${x + offset}" cy="${row - 8}" r="3.1" fill="${c.blue}"/>` +
+    label("VKU", x + offset + 22, row, mobile ? 24 : 27, c.sub, mono, 1);
+  body += `<rect x="1.2" y="1.2" width="${w - 2.4}" height="${h - 2.4}" rx="29" fill="none" stroke="${c.edge}" stroke-width="2.4"/></g>`;
+  return base(w, h, name + " · " + title, body);
 }
 for (const mode of ["desktop", "mobile"])
-  fs.writeFileSync("assets/console-" + mode + ".svg", hero(mode === "mobile"));
+  for (const theme of ["dark", "light"])
+    for (const vi of [true, false])
+      fs.writeFileSync(
+        `assets/hero-${vi ? "vi" : "en"}-${mode}-${theme}.svg`,
+        hero(mode === "mobile", theme === "dark", vi),
+      );
 fs.writeFileSync("assets/mark.svg", base(44, 44, "Minhwritecode", mark(4, 1)));

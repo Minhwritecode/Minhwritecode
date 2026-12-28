@@ -8,7 +8,8 @@
     "test": "node tools/test.mjs",
     "portrait": "node tools/portrait.mjs",
     "loop": "node tools/loop.mjs",
-    "badges": "node tools/badges.mjs"
+    "badges": "node tools/badges.mjs",
+    "profile": "node tools/profile.mjs"
   },
   "devDependencies": {
     "three": "0.180.0",
