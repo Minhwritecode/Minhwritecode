@@ -38,7 +38,9 @@ for (const [source, count] of [
   [puzzle(), 26],
   [skyline(days), 1 + days.filter(([, n]) => n > 0).length],
 ]) {
-  const mesh = new STLLoader().parse(source.split("\n").slice(1, -1).join("\n"));
+  const mesh = new STLLoader().parse(
+    source.split("\n").slice(1, -1).join("\n"),
+  );
   assert.equal(mesh.attributes.position.count, 36 * count);
   assert(mesh.attributes.position.array.every(Number.isFinite));
   assert(mesh.attributes.normal.array.every(Number.isFinite));

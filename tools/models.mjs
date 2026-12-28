@@ -81,18 +81,23 @@ export function puzzle() {
 export function skyline(days) {
   const w = Math.ceil(Math.sqrt(days.length)),
     h = Math.ceil(days.length / w);
-  const boxes = [block(-2, -2, 0, w * 11 + 3, h * 11 + 3, 3)];
+  // A diagonal street grid separates the towers in GitHub's initial camera.
+  // Multiples of five keep the faces and the rotated normals aligned.
+  const left = -10 * w,
+    back = -10 * h;
+  const boxes = [block(left - 5, back - 5, 0, w * 20 + 5, h * 20 + 5, 6, true)];
   const top = Math.max(1, ...days.map((d) => d[1]));
   days.forEach(([, count], i) => {
     if (count > 0)
       boxes.push(
         block(
-          (i % w) * 11,
-          (h - 1 - Math.floor(i / w)) * 11,
-          3,
-          10,
-          10,
-          Math.round((Math.log1p(count) * 75) / Math.log1p(top)),
+          left + (i % w) * 20,
+          back + (h - 1 - Math.floor(i / w)) * 20,
+          6,
+          15,
+          15,
+          Math.round((Math.log1p(count) * 155) / Math.log1p(top)),
+          true,
         ),
       );
   });
