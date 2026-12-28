@@ -6,11 +6,11 @@ The introduction, social links and technology selection started with [GPRM](http
 
 ## Edit the profile
 
-- Edit [profile.mjs](tools/profile.mjs) for both languages, including project descriptions. Run `npm run profile` to regenerate both README files. This also embeds two ASCII STL models from [models.mjs](tools/models.mjs) for [GitHub's Markdown viewer](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#creating-stl-3d-models).
+- Edit [profile.mjs](tools/profile.mjs) for both languages, including project descriptions. Run `npm run profile` to regenerate both README files. Both visuals appear directly in the profile.
 - Change the technology list in [badges.mjs](tools/badges.mjs) and the matching alternative text in the profile generator. Run `npm run badges` to rebuild the animated platforms in light and dark colors at both widths.
 - The [portrait renderer](tools/portrait.mjs) samples brightness into a grid of characters. It draws the Dragon Bridge and river behind a separate portrait for each language, theme and screen size. Keep the source photo **outside the repository**. The character art is recognizable.
-- [Cube Lab](threejs/src/scene.mjs) uses Three.js vectors and quaternions to track 26 pieces. The README shows two animated WebPs with a still image option for reduced motion. Each frame retains unchanged pixels from the last frame. The top layer of the separate STL model is turned about 37 degrees.
-- [Commit City](tools/city.mjs) maps one day to one tile. Tower height is logarithmic so small values remain readable. Expand a time period to compare the last 30 or 90 days with the full year.
+- [Cube Lab](threejs/src/scene.mjs) uses Three.js vectors and quaternions to track 26 pieces. The README uses an animated WebP generated from the same model and a still for reduced motion.
+- [Commit City](tools/city.mjs) maps one day to one tile. Tower height is logarithmic so small values remain readable. The calendar is updated daily.
 
 ## Rebuild
 
@@ -34,7 +34,7 @@ The artwork is checked in. Only rerun its generators when the design changes. Th
 
 GitHub GraphQL supplies public contribution dates and counts. [Platane/snk v3.5.0](https://github.com/Platane/snk/tree/v3.5.0) supplies the snake path. The workflow uses the repository token to commit only generated SVGs and calendar data to [activity](https://github.com/Minhwritecode/Minhwritecode/tree/activity). The last successful files remain available if a refresh fails. Both READMEs leave the calendar to GitHub. The snake SVGs remain available separately on the activity branch for anyone who wants to reuse them.
 
-The dated STL skyline and offline view use a snapshot. Refresh them with the following commands before committing the updated README files, snapshot and lab bundle.
+The offline view uses a snapshot. Refresh it before committing the snapshot and lab bundle.
 
 ```sh
 git fetch origin activity

@@ -1,12 +1,7 @@
-import { writeFileSync, readFileSync } from "node:fs";
-import { puzzle, skyline } from "./models.mjs";
-const { days } = JSON.parse(readFileSync("threejs/snapshot.json", "utf8"));
+import { writeFileSync } from "node:fs";
 const github = "https://github.com/Minhwritecode";
 const activity =
   "https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/";
-const en3d = puzzle(),
-  sky3d = skyline(days);
-const stamp = days.at(-1)[0];
 const stack =
   "TypeScript, Next.js, Node.js, PostgreSQL, Supabase, React Native, Expo, Dart, Flutter, Kotlin, Three.js, Python, OpenCV, Arduino, OpenStack";
 const projects = [
@@ -77,24 +72,17 @@ function picture(path, alt, { mobile = false, webp = false } = {}) {
   );
   return lines.join("\n");
 }
-const details = (title, body) =>
-  `<details>\n<summary><strong>${title}</strong></summary>\n\n${body}\n\n</details>`;
 for (const vi of [false, true]) {
   const t = (en, local) => (vi ? local : en);
   const pic = (name, en, vn, opts) =>
     picture("./assets/" + name, t(en, vn), opts);
-  const chart = (period = "") =>
-    picture(
-      activity + "stats" + (vi ? "-vi" : "") + period,
-      t(
-        "Commit City. Contributions, active days and longest streak for " +
-          (period ? period.slice(1) + " days" : "the last year") +
-          ".",
-        "Thành phố đóng góp, số ngày hoạt động và chuỗi dài nhất trong " +
-          (period ? period.slice(1) + " ngày" : "năm qua") +
-          ".",
-      ),
-    );
+  const chart = picture(
+    activity + "stats" + (vi ? "-vi" : ""),
+    t(
+      "Commit City. Each tower represents one day of public GitHub contributions.",
+      "Thành phố đóng góp. Mỗi tòa nhà ứng với một ngày trên GitHub.",
+    ),
+  );
   const url = vi ? github : github + "/Minhwritecode/blob/main/README.vi.md";
   const table = projects
     .map(
@@ -103,20 +91,9 @@ for (const vi of [false, true]) {
     )
     .join("\n");
   const title = t("Selected projects", "Dự án nổi bật");
-  const puzzleHint = t(
-    "Drag to rotate the cube. Scroll to zoom. The top layer is partway through a turn.",
-    "Kéo để xoay khối, cuộn để phóng to hoặc thu nhỏ. Tầng trên đang ở giữa một lượt xoay.",
-  );
-  const cityHint =
-    t(
-      "Drag to orbit the skyline. Each tower represents one active day. This model uses the public calendar through ",
-      "Kéo để đổi góc nhìn. Mỗi tòa nhà ứng với một ngày có đóng góp. Mô hình dùng lịch công khai đến ngày ",
-    ) +
-    stamp +
-    ".";
   const content =
     [
-      "<!-- Built with GPRM. Edit tools/profile.mjs and run npm run profile to regenerate the embedded STL models. -->",
+      "<!-- Built with GPRM. Edit tools/profile.mjs and run npm run profile to regenerate both languages. -->",
       pic(
         "hero-" + t("en", "vi"),
         "Michael · Fullstack Developer · Da Nang, Vietnam · VKU. Character portrait above the Dragon Bridge.",
@@ -133,12 +110,12 @@ for (const vi of [false, true]) {
         "**Chào bạn, mình là Minh.** Mình học ở VKU, Đà Nẵng. Hai câu hỏi quen thuộc đã trở thành hai dự án của mình. Làm sao biến một trang vở thành bài trắc nghiệm? Sáng nay đi xe buýt 06 hay 13 thì đến trường sớm hơn?",
       ),
       t(
-        "I also speedcube. That’s how I ended up building a [camera-based cube solver](" +
+        "I’m a speedcuber. I built a [camera-based cube solver](" +
           github +
-          "/Rubik-s-cube-Solver). Try spotting when the cube below returns to its starting position.",
+          "/Rubik-s-cube-Solver) and turned my GitHub activity into a city. Each tower is one day.",
         "Mình mê giải Rubik tốc độ nên đã làm [ứng dụng giải Rubik bằng camera](" +
           github +
-          "/Rubik-s-cube-Solver). Thử đếm xem sau bao nhiêu lượt thì khối bên dưới trở lại như ban đầu nhé.",
+          "/Rubik-s-cube-Solver) và dựng một thành phố từ lịch GitHub. Mỗi tòa nhà ứng với một ngày.",
       ),
       pic(
         "cube",
@@ -146,45 +123,21 @@ for (const vi of [false, true]) {
         "Khối Rubik 3×3 thực hiện sáu lần chuỗi bốn bước R U R′ U′.",
         { webp: true },
       ),
-      details(
-        t("Rotate the cube in 3D", "Xoay Rubik 3D tại đây"),
-        puzzleHint + "\n\n" + en3d,
-      ),
-      details(
-        t("Look inside the cube", "Khám phá cấu tạo bên trong Rubik"),
-        t(
-          "Eight corners, twelve edges and six centers. The four moves `R U R′ U′` repeated six times bring all 26 pieces back to the start.",
-          "Tám viên góc, mười hai viên cạnh và sáu viên tâm. Lặp chuỗi `R U R′ U′` sáu lần sẽ đưa cả 26 viên về vị trí ban đầu.",
-        ) +
-          "\n\n" +
-          pic(
-            "cube-exploded",
-            "The 26 moving pieces spread apart and come back together.",
-            "Hai mươi sáu viên tách ra rồi ghép lại thành khối.",
-            { webp: true },
-          ),
-      ),
+      chart,
       "## " + title,
       `| ${t("Project", "Dự án")} | ${t("What you can do", "Bạn có thể làm gì")} |\n| :--- | :--- |\n${table}`,
       "## " + t("Tools I use", "Công nghệ mình dùng"),
       picture("./assets/stack", stack, { mobile: true }),
-      details(
-        t("Beyond the stack", "Ngoài những dòng code"),
-        t(
-          "I work with Java, JavaScript, Swift and C++ too. For computer vision and AI experiments I use TensorFlow, PyTorch, LangChain and Dify. I also build small robots with ESP32 boards, sensors and servos.\n\nMy earlier projects include a line-following Arduino car, video analysis and a health screening prototype. Away from my MacBook, I like dogs and books on psychology.",
-          "Mình còn dùng Java, JavaScript, Swift và C++. Khi thử nghiệm thị giác máy tính và AI, mình dùng TensorFlow, PyTorch, LangChain và Dify. Mình cũng thích lắp robot nhỏ từ ESP32, cảm biến và động cơ servo.\n\nMột số dự án trước đây của mình gồm xe Arduino dò đường, phân tích video và nguyên mẫu sàng lọc sức khỏe. Ngoài giờ code trên MacBook, mình thích chó và đọc sách tâm lý học.",
-        ),
+      t(
+        "I also build small robots with ESP32 boards and experiment with computer vision using OpenCV and PyTorch.",
+        "Mình còn lắp robot nhỏ với ESP32 và thử nghiệm thị giác máy tính bằng OpenCV và PyTorch.",
       ),
-      "## " + t("GitHub activity", "Hoạt động trên GitHub"),
-      chart(),
-      details(
-        t("Rotate the city in 3D", "Xoay thành phố 3D tại đây"),
-        cityHint + "\n\n" + sky3d,
-      ),
-      details(t("Last 30 days", "30 ngày qua"), chart("-30")),
-      details(t("Last 90 days", "90 ngày qua"), chart("-90")),
     ].join("\n\n") + "\n";
-  if (Buffer.byteLength(content) > 450000)
-    throw Error("Review model size before publishing");
+  if (
+    /<details|<summary|\x60\x60\x60stl|activity\/snake|\/threejs\//.test(
+      content,
+    )
+  )
+    throw Error("The profile should show both scenes directly.");
   writeFileSync(vi ? "README.vi.md" : "README.md", content);
 }
