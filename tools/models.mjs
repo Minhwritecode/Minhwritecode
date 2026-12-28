@@ -85,7 +85,11 @@ export function skyline(days) {
   // Multiples of five keep the faces and the rotated normals aligned.
   const left = -10 * w,
     back = -10 * h;
-  const boxes = [block(left - 5, back - 5, 0, w * 20 + 5, h * 20 + 5, 6, true)];
+  // Keep the top of the plinth clear of the viewer's dense reference grid.
+  const baseHeight = 32;
+  const boxes = [
+    block(left - 5, back - 5, 0, w * 20 + 5, h * 20 + 5, baseHeight, true),
+  ];
   const top = Math.max(1, ...days.map((d) => d[1]));
   days.forEach(([, count], i) => {
     if (count > 0)
@@ -93,7 +97,7 @@ export function skyline(days) {
         block(
           left + (i % w) * 20,
           back + (h - 1 - Math.floor(i / w)) * 20,
-          6,
+          baseHeight,
           15,
           15,
           Math.round((Math.log1p(count) * 155) / Math.log1p(top)),
