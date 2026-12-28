@@ -8852,8 +8852,3 @@ endsolid CommitCity
 </picture>
 
 </details>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-vi-dark.svg">
-  <img alt="Rắn tím chạy trên lịch đóng góp GitHub công khai của mình." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-vi-light.svg">
-</picture>

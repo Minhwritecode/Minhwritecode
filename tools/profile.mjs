@@ -83,22 +83,17 @@ for (const vi of [false, true]) {
   const t = (en, local) => (vi ? local : en);
   const pic = (name, en, vn, opts) =>
     picture("./assets/" + name, t(en, vn), opts);
-  const chart = (name, period = "") =>
+  const chart = (period = "") =>
     picture(
-      activity + name + (vi ? "-vi" : "") + period,
-      name === "snake"
-        ? t(
-            "Purple snake following my public GitHub contribution calendar.",
-            "Rắn tím chạy trên lịch đóng góp GitHub công khai của mình.",
-          )
-        : t(
-            "Commit City. Contributions, active days and longest streak for " +
-              (period ? period.slice(1) + " days" : "the last year") +
-              ".",
-            "Thành phố đóng góp, số ngày hoạt động và chuỗi dài nhất trong " +
-              (period ? period.slice(1) + " ngày" : "năm qua") +
-              ".",
-          ),
+      activity + "stats" + (vi ? "-vi" : "") + period,
+      t(
+        "Commit City. Contributions, active days and longest streak for " +
+          (period ? period.slice(1) + " days" : "the last year") +
+          ".",
+        "Thành phố đóng góp, số ngày hoạt động và chuỗi dài nhất trong " +
+          (period ? period.slice(1) + " ngày" : "năm qua") +
+          ".",
+      ),
     );
   const url = vi ? github : github + "/Minhwritecode/blob/main/README.vi.md";
   const table = projects
@@ -181,14 +176,13 @@ for (const vi of [false, true]) {
         ),
       ),
       "## " + t("GitHub activity", "Hoạt động trên GitHub"),
-      chart("stats"),
+      chart(),
       details(
         t("Rotate the city in 3D", "Xoay thành phố 3D tại đây"),
         cityHint + "\n\n" + sky3d,
       ),
-      details(t("Last 30 days", "30 ngày qua"), chart("stats", "-30")),
-      details(t("Last 90 days", "90 ngày qua"), chart("stats", "-90")),
-      chart("snake"),
+      details(t("Last 30 days", "30 ngày qua"), chart("-30")),
+      details(t("Last 90 days", "90 ngày qua"), chart("-90")),
     ].join("\n\n") + "\n";
   if (Buffer.byteLength(content) > 450000)
     throw Error("Review model size before publishing");

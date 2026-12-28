@@ -8852,8 +8852,3 @@ endsolid CommitCity
 </picture>
 
 </details>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-dark.svg">
-  <img alt="Purple snake following my public GitHub contribution calendar." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-light.svg">
-</picture>
