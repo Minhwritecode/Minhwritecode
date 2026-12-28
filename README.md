@@ -18,10 +18,10 @@
 I’m a speedcuber. I built a [camera-based cube solver](https://github.com/Minhwritecode/Rubik-s-cube-Solver) and turned my GitHub activity into a city. Each tower is one day.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/cube-dark-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/cube-light-still.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/cube-dark.webp">
-  <img alt="Cube Lab. A 3×3 cube performing the four moves R U R′ U′ six times." width="100%" src="./assets/cube-light.webp">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/lab-dark-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lab-light-still.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lab-dark.webp">
+  <img alt="Cube Lab. A 3×3 cube performing the four moves R U R′ U′ six times." width="100%" src="./assets/lab-light.webp">
 </picture>
 
 <picture>

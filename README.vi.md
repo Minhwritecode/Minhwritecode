@@ -18,10 +18,10 @@
 Mình mê giải Rubik tốc độ nên đã làm [ứng dụng giải Rubik bằng camera](https://github.com/Minhwritecode/Rubik-s-cube-Solver) và dựng một thành phố từ lịch GitHub. Mỗi tòa nhà ứng với một ngày.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/cube-dark-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/cube-light-still.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/cube-dark.webp">
-  <img alt="Khối Rubik 3×3 thực hiện sáu lần chuỗi bốn bước R U R′ U′." width="100%" src="./assets/cube-light.webp">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/lab-dark-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lab-light-still.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lab-dark.webp">
+  <img alt="Khối Rubik 3×3 thực hiện sáu lần chuỗi bốn bước R U R′ U′." width="100%" src="./assets/lab-light.webp">
 </picture>
 
 <picture>

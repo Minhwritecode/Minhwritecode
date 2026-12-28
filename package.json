@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "esbuild threejs/src/main.mjs --bundle --minify --target=es2020 --outfile=threejs/lab.js",
-    "test": "node tools/test.mjs",
+    "test": "node tools/test.mjs && node tools/test-profile.mjs",
     "portrait": "node tools/portrait.mjs",
     "loop": "node tools/loop.mjs",
     "badges": "node tools/badges.mjs",

@@ -118,7 +118,7 @@ for (const vi of [false, true]) {
           "/Rubik-s-cube-Solver) và dựng một thành phố từ lịch GitHub. Mỗi tòa nhà ứng với một ngày.",
       ),
       pic(
-        "cube",
+        "lab",
         "Cube Lab. A 3×3 cube performing the four moves R U R′ U′ six times.",
         "Khối Rubik 3×3 thực hiện sáu lần chuỗi bốn bước R U R′ U′.",
         { webp: true },
