@@ -1,11 +1,26 @@
 import { writeFileSync } from "node:fs";
+import {
+  building,
+  buildPersonal,
+  speedcubing,
+  timeText,
+  honorsAlt,
+} from "./personal.mjs";
 const github = "https://github.com/Minhwritecode";
+const portfolio = "https://minhwritecode.github.io/MichaelDev_Portfolio/";
+const cv =
+  github +
+  "/Minhwritecode/raw/refs/heads/main/assets/Dinh-Tran-Tien-Minh-CV.pdf";
 const lab = "https://minhwritecode.github.io/Minhwritecode/threejs/";
 const activity =
   "https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/";
 const stack =
   "TypeScript, Next.js, Node.js, PostgreSQL, Supabase, React Native, Expo, Dart, Flutter, Kotlin, Three.js, Python, OpenCV, Arduino, OpenStack";
-function picture(path, alt, { mobile = false, webp = false, scene } = {}) {
+function picture(
+  path,
+  alt,
+  { mobile = false, webp = false, scene, href } = {},
+) {
   const url = (tone, small = false, still = false) =>
     path +
     (mobile ? (small ? "-mobile" : "-desktop") : "") +
@@ -38,10 +53,24 @@ function picture(path, alt, { mobile = false, webp = false, scene } = {}) {
     "</picture>",
   );
   const html = lines.join("\n");
-  return scene ? `<a href="${lab}#${scene}">\n${html}\n</a>` : html;
+  const target = scene ? lab + "#" + scene : href;
+  return target ? `<a href="${target}">\n${html}\n</a>` : html;
 }
 for (const vi of [false, true]) {
+  buildPersonal(vi);
   const t = (en, local) => (vi ? local : en);
+  const lang = t("en", "vi");
+  const custom = (key, alt, href) =>
+    picture("./assets/" + key + "-" + lang, alt, { mobile: true, href });
+  const pb = [
+    t("3×3 speedcubing personal bests", "Kỷ lục Rubik 3×3"),
+    ...["single", "ao5", "ao12"].map(
+      (k, i) =>
+        [t("Single", "Nhanh nhất"), "Ao5", "Ao12"][i] +
+        " " +
+        timeText(speedcubing[k]),
+    ),
+  ].join(" · ");
   const pic = (name, en, vn, opts) =>
     picture("./assets/" + name, t(en, vn), opts);
   const chart = picture(
@@ -63,13 +92,24 @@ for (const vi of [false, true]) {
         { mobile: true },
       ),
       `<p align="center">
-  <a href="https://minhwritecode.github.io/MichaelDev_Portfolio/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/michael0308/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
+  <a href="${portfolio}"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/michael0308/"><strong>LinkedIn</strong></a> &nbsp;
+  <a href="${cv}"><img height="32" align="middle" alt="${t("Download CV (PDF)", "Tải CV (PDF)")}" src="./assets/cv-${lang}.svg"></a> &nbsp;
   <a href="${url}"><strong>${t("Tiếng Việt", "English")}</strong></a>
 </p>`,
       t(
-        "**Hi, I’m Minh.** I study at VKU in Da Nang. Two of my projects started with questions I had on campus. How can I turn a page of notes into a quiz? Which bus will get me to class sooner, the 06 or the 13?",
-        "**Chào bạn, mình là Minh.** Mình học ở VKU, Đà Nẵng. Hai câu hỏi quen thuộc đã trở thành hai dự án của mình. Làm sao biến một trang vở thành bài trắc nghiệm? Sáng nay đi xe buýt 06 hay 13 thì đến trường sớm hơn?",
+        `**Hi, I’m Minh.** I study software engineering at VKU in Da Nang. For VKU’s AI for Everyday Life Hackathon, I built [NexMile](${github}/nexmile-vku) to help students choose between buses 06 and 13. Now I’m building [${building.name}](${github}/${building.repository}) so my friends and I can study together.`,
+        `**Chào bạn, mình là Minh.** Mình học Kỹ thuật phần mềm tại VKU, Đà Nẵng. Tại cuộc thi AI for Everyday Life của VKU, mình làm [NexMile](${github}/nexmile-vku) để giúp sinh viên chọn giữa hai tuyến xe buýt 06 và 13. Hiện mình đang phát triển [${building.name}](${github}/${building.repository}) để cả nhóm cùng ôn thi.`,
+      ),
+      custom(
+        "building",
+        [
+          t("Currently building", "Đang phát triển"),
+          building.name,
+          ...building[lang],
+          t("Try the demo", "Dùng thử"),
+        ].join(" · "),
+        building.demo,
       ),
       t(
         "I’m a speedcuber. I built a [camera-based cube solver](" +
@@ -85,7 +125,10 @@ for (const vi of [false, true]) {
         "Cube Lab. Mở Rubik 3×3 để thử chuỗi xoay R U R′ U′.",
         { webp: true, scene: "cube" },
       ),
+      custom("records", pb),
       chart,
+      "## " + t("Achievements", "Thành tích và chứng chỉ"),
+      custom("honors", honorsAlt(vi), portfolio + "#education"),
       "## " + t("Tools I use", "Công nghệ mình dùng"),
       picture("./assets/stack", stack, { mobile: true }),
       t(

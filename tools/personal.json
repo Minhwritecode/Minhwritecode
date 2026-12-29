@@ -1,0 +1,16 @@
+{
+  "building": {
+    "name": "Papyrus",
+    "repository": "Quiz-Game-MultyPlatform",
+    "demo": "https://papyrus-lyart-five.vercel.app/",
+    "en": [
+      "Turn lecture notes into a quiz.",
+      "Challenge friends in a 3D arena."
+    ],
+    "vi": [
+      "Biến trang vở thành bộ câu hỏi.",
+      "Cùng bạn bè thi đấu trong đấu trường 3D."
+    ]
+  },
+  "speedcubing": { "single": null, "ao5": null, "ao12": null }
+}

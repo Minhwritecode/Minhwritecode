@@ -12,6 +12,15 @@ The introduction, social links and technology selection started with [GPRM](http
 - [Cube Lab](threejs/src/scene.mjs) uses Three.js vectors and quaternions to track 26 pieces. The README uses an animated WebP generated from the same model and a still for reduced motion.
 - [Commit City](tools/city.mjs) projects the buildings and streets from six angles and highlights the busiest day. The SVG shares the orthographic view and logarithmic tower heights of the interactive scene. The calendar is updated daily.
 
+## Update personal details
+
+Edit [personal.json](tools/personal.json) and run `npm run profile` to regenerate both languages and their light, dark and mobile artwork.
+
+- Set `speedcubing.single`, `ao5` and `ao12` to personal bests in seconds. Use a JSON number for a recorded time and `null` for a time you have not published. The clock leaves unpublished values blank.
+- The `building` object selects one project. Set the name, repository, demo URL and two short lines for each language. Update the introduction in [profile.mjs](tools/profile.mjs) when you change projects.
+- The milestones in [personal.mjs](tools/personal.mjs) follow [my portfolio](https://minhwritecode.github.io/MichaelDev_Portfolio/#education). The [NexMile repository](https://github.com/Minhwritecode/nexmile-vku) documents the VKU hackathon.
+- Replace [the public CV](assets/Dinh-Tran-Tien-Minh-CV.pdf) in place to keep the download button working. Only include information intended for a public audience.
+
 ## Rebuild
 
 Use Node.js 22 and npm. Rendering the animated WebPs also requires the [WebP utilities](https://developers.google.com/speed/webp/docs/img2webp).
