@@ -5,40 +5,6 @@ const activity =
   "https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/";
 const stack =
   "TypeScript, Next.js, Node.js, PostgreSQL, Supabase, React Native, Expo, Dart, Flutter, Kotlin, Three.js, Python, OpenCV, Arduino, OpenStack";
-const projects = [
-  [
-    "Papyrus",
-    "Quiz-Game-MultyPlatform",
-    "Turn a page of class notes into a quiz and play against friends in a 3D arena.",
-    "Chụp trang vở để tạo câu hỏi ôn tập rồi rủ bạn bè thi đấu trong đấu trường 3D.",
-    "https://papyrus-lyart-five.vercel.app/",
-  ],
-  [
-    "NexMile",
-    "nexmile-vku",
-    "Compare buses 06 and 13 to VKU using arrival estimates and local weather.",
-    "So sánh tuyến 06 và 13 đến VKU theo giờ xe dự kiến tới trạm và thời tiết Đà Nẵng.",
-    "https://nexmile-vku.vercel.app/",
-  ],
-  [
-    "Luminex",
-    "AI-Product-Development",
-    "Manage a restaurant’s QR waitlist, send orders to the kitchen and track bills and stock.",
-    "Quản lý khách chờ bằng mã QR, gửi món xuống bếp, tính tiền và theo dõi tồn kho.",
-  ],
-  [
-    "Ledgerly",
-    "VKU-Expense-OCR",
-    "Scan receipts on a phone and search past expenses, even offline.",
-    "Đọc hóa đơn trên điện thoại và tra cứu khoản chi kể cả khi mất mạng.",
-  ],
-  [
-    "StrataCloud",
-    "cloud-portal-billing",
-    "Provision an OpenStack server and track hourly costs by project.",
-    "Tạo máy chủ OpenStack và xem chi phí theo giờ của từng dự án.",
-  ],
-];
 function picture(path, alt, { mobile = false, webp = false, scene } = {}) {
   const url = (tone, small = false, still = false) =>
     path +
@@ -87,13 +53,6 @@ for (const vi of [false, true]) {
     { scene: "city" },
   );
   const url = vi ? github : github + "/Minhwritecode/blob/main/README.vi.md";
-  const table = projects
-    .map(
-      ([name, repo, en, vn, live]) =>
-        `| **[${name}](${github}/${repo})** | ${t(en, vn)}${live ? " [" + t("Try it", "Dùng thử") + " ↗](" + live + ")" : ""} |`,
-    )
-    .join("\n");
-  const title = t("Selected projects", "Dự án nổi bật");
   const content =
     [
       "<!-- Built with GPRM. Edit tools/profile.mjs and run npm run profile to regenerate both languages. -->",
@@ -127,8 +86,6 @@ for (const vi of [false, true]) {
         { webp: true, scene: "cube" },
       ),
       chart,
-      "## " + title,
-      `| ${t("Project", "Dự án")} | ${t("What you can do", "Bạn có thể làm gì")} |\n| :--- | :--- |\n${table}`,
       "## " + t("Tools I use", "Công nghệ mình dùng"),
       picture("./assets/stack", stack, { mobile: true }),
       t(

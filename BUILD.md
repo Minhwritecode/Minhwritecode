@@ -2,11 +2,11 @@
 
 [English profile](README.md) · [Hồ sơ tiếng Việt](README.vi.md)
 
-The introduction, social links and technology selection started with [GPRM](https://gprm.itsvg.in/). The artwork, project stories and models are custom. Both versions are designed to be read and explored on GitHub.
+The introduction, social links and technology selection started with [GPRM](https://gprm.itsvg.in/). The artwork and models are custom. Both versions are designed to be read and explored on GitHub.
 
 ## Edit the profile
 
-- Edit [profile.mjs](tools/profile.mjs) for both languages, including project descriptions. Run `npm run profile` to regenerate both README files. The full Cube Lab and Commit City previews link to the matching interactive scenes on GitHub Pages.
+- Edit [profile.mjs](tools/profile.mjs) for both languages. Manage featured repositories in the Pinned section of the GitHub profile. Run `npm run profile` to regenerate both README files. The full Cube Lab and Commit City previews link to the matching interactive scenes on GitHub Pages.
 - Change the technology list in [badges.mjs](tools/badges.mjs) and the matching alternative text in the profile generator. Run `npm run badges` to rebuild the animated platforms in light and dark colors at both widths.
 - The [portrait renderer](tools/portrait.mjs) samples brightness into a grid of characters. It draws the Dragon Bridge and river behind a separate portrait for each language, theme and screen size. Keep the source photo **outside the repository**. The character art is recognizable.
 - [Cube Lab](threejs/src/scene.mjs) uses Three.js vectors and quaternions to track 26 pieces. The README uses an animated WebP generated from the same model and a still for reduced motion.

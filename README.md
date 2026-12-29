@@ -33,16 +33,6 @@ I’m a speedcuber. I built a [camera-based cube solver](https://github.com/Minh
 </picture>
 </a>
 
-## Selected projects
-
-| Project | What you can do |
-| :--- | :--- |
-| **[Papyrus](https://github.com/Minhwritecode/Quiz-Game-MultyPlatform)** | Turn a page of class notes into a quiz and play against friends in a 3D arena. [Try it ↗](https://papyrus-lyart-five.vercel.app/) |
-| **[NexMile](https://github.com/Minhwritecode/nexmile-vku)** | Compare buses 06 and 13 to VKU using arrival estimates and local weather. [Try it ↗](https://nexmile-vku.vercel.app/) |
-| **[Luminex](https://github.com/Minhwritecode/AI-Product-Development)** | Manage a restaurant’s QR waitlist, send orders to the kitchen and track bills and stock. |
-| **[Ledgerly](https://github.com/Minhwritecode/VKU-Expense-OCR)** | Scan receipts on a phone and search past expenses, even offline. |
-| **[StrataCloud](https://github.com/Minhwritecode/cloud-portal-billing)** | Provision an OpenStack server and track hourly costs by project. |
-
 ## Tools I use
 
 <picture>

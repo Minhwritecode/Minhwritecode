@@ -8,6 +8,7 @@ for (const vi of [false, true]) {
   const md = read(vi ? "README.vi.md" : "README.md");
   assert.doesNotMatch(md, /<details|<summary|\x60\x60\x60stl/);
   assert.doesNotMatch(md, /activity\/snake|contribution-calendar|github-contribution-grid/i);
+  assert.doesNotMatch(md, /^## (Selected projects|Dự án nổi bật)\s*$/im);
   assert.equal(md.match(/<picture>/g).length, 4);
   const suffix = vi ? "-vi" : "";
   const links = [

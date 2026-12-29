@@ -33,16 +33,6 @@ Mình mê giải Rubik tốc độ nên đã làm [ứng dụng giải Rubik b�
 </picture>
 </a>
 
-## Dự án nổi bật
-
-| Dự án | Bạn có thể làm gì |
-| :--- | :--- |
-| **[Papyrus](https://github.com/Minhwritecode/Quiz-Game-MultyPlatform)** | Chụp trang vở để tạo câu hỏi ôn tập rồi rủ bạn bè thi đấu trong đấu trường 3D. [Dùng thử ↗](https://papyrus-lyart-five.vercel.app/) |
-| **[NexMile](https://github.com/Minhwritecode/nexmile-vku)** | So sánh tuyến 06 và 13 đến VKU theo giờ xe dự kiến tới trạm và thời tiết Đà Nẵng. [Dùng thử ↗](https://nexmile-vku.vercel.app/) |
-| **[Luminex](https://github.com/Minhwritecode/AI-Product-Development)** | Quản lý khách chờ bằng mã QR, gửi món xuống bếp, tính tiền và theo dõi tồn kho. |
-| **[Ledgerly](https://github.com/Minhwritecode/VKU-Expense-OCR)** | Đọc hóa đơn trên điện thoại và tra cứu khoản chi kể cả khi mất mạng. |
-| **[StrataCloud](https://github.com/Minhwritecode/cloud-portal-billing)** | Tạo máy chủ OpenStack và xem chi phí theo giờ của từng dự án. |
-
 ## Công nghệ mình dùng
 
 <picture>
