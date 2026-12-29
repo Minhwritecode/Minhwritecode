@@ -44,7 +44,7 @@ jobs:
           outputs: |
             snake-input/snake-dark.svg?palette=github-dark&color_snake=#c5acff&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
             snake-input/snake-light.svg?color_snake=#7740c9&color_dots=#eff2f5,#aceebb,#4ac26b,#2da44e,#116329
-      - name: Draw the bilingual city views and calendar labels
+      - name: Draw the bilingual city views and contribution snake
         run: node tools/activity.mjs "$RUNNER_TEMP/calendar.json" dist snake-input
       - name: Publish generated files only
         env:

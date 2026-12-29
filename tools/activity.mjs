@@ -41,7 +41,7 @@ for (const theme of ["light", "dark"]) {
       const period = length ? "-" + length : "";
       save(`stats${lang}${period}`, city(days.slice(-length), dark, vi));
     }
-    if (raw) save(`snake${lang}`, snake(raw, days, total, dark, vi));
+    if (raw) save(`snake${lang}`, snake(raw, dark, vi));
   }
 }
 console.log({ from: days[0][0], to: days.at(-1)[0], total });

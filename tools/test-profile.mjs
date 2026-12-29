@@ -6,11 +6,32 @@ const read = (f) => readFileSync(f, "utf8");
 const { days } = JSON.parse(read("threejs/snapshot.json"));
 for (const vi of [false, true]) {
   const md = read(vi ? "README.vi.md" : "README.md");
-  assert.doesNotMatch(
-    md,
-    /<details|<summary|\x60\x60\x60stl|activity\/snake|\/threejs\//,
-  );
-  assert.equal(md.match(/<picture>/g).length, 4);
+  assert.doesNotMatch(md, /<details|<summary|\x60\x60\x60stl/);
+  assert.equal(md.match(/<picture>/g).length, 5);
+  const suffix = vi ? "-vi" : "";
+  const links = [
+    ...md.matchAll(
+      /<a href="([^"]+)">\s*(<picture>[\s\S]*?<\/picture>)\s*<\/a>/g,
+    ),
+  ];
+  assert.equal(links.length, 2);
+  for (const [index, scene] of ["cube", "city"].entries()) {
+    const [, url, art] = links[index];
+    assert.equal(
+      url,
+      "https://minhwritecode.github.io/Minhwritecode/threejs/#" + scene,
+    );
+    for (const tone of ["dark", "light"]) {
+      assert(
+        art.includes(
+          scene === "cube"
+            ? "assets/lab-" + tone + ".webp"
+            : "activity/stats" + suffix + "-" + tone + ".svg",
+        ),
+      );
+      assert(md.includes("activity/snake" + suffix + "-" + tone + ".svg"));
+    }
+  }
   for (const match of md.matchAll(/src(?:set)?="(\.\/assets\/[^"]+)"/g))
     assert(readFileSync(match[1]).length);
   for (const dark of [false, true])

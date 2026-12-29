@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 const github = "https://github.com/Minhwritecode";
+const lab = "https://minhwritecode.github.io/Minhwritecode/threejs/";
 const activity =
   "https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/";
 const stack =
@@ -38,7 +39,7 @@ const projects = [
     "Tạo máy chủ OpenStack và xem chi phí theo giờ của từng dự án.",
   ],
 ];
-function picture(path, alt, { mobile = false, webp = false } = {}) {
+function picture(path, alt, { mobile = false, webp = false, scene } = {}) {
   const url = (tone, small = false, still = false) =>
     path +
     (mobile ? (small ? "-mobile" : "-desktop") : "") +
@@ -70,7 +71,8 @@ function picture(path, alt, { mobile = false, webp = false } = {}) {
     '  <img alt="' + alt + '" width="100%" src="' + url("light") + '">',
     "</picture>",
   );
-  return lines.join("\n");
+  const html = lines.join("\n");
+  return scene ? `<a href="${lab}#${scene}">\n${html}\n</a>` : html;
 }
 for (const vi of [false, true]) {
   const t = (en, local) => (vi ? local : en);
@@ -79,9 +81,10 @@ for (const vi of [false, true]) {
   const chart = picture(
     activity + "stats" + (vi ? "-vi" : ""),
     t(
-      "Commit City. Each tower represents one day of public GitHub contributions.",
-      "Thành phố đóng góp. Mỗi tòa nhà ứng với một ngày trên GitHub.",
+      "Commit City. Open the 3D city to explore individual contribution dates.",
+      "Commit City. Mở thành phố 3D để xem số lượt đóng góp từng ngày.",
     ),
+    { scene: "city" },
   );
   const url = vi ? github : github + "/Minhwritecode/blob/main/README.vi.md";
   const table = projects
@@ -119,9 +122,9 @@ for (const vi of [false, true]) {
       ),
       pic(
         "lab",
-        "Cube Lab. A 3×3 cube performing the four moves R U R′ U′ six times.",
-        "Khối Rubik 3×3 thực hiện sáu lần chuỗi bốn bước R U R′ U′.",
-        { webp: true },
+        "Cube Lab. Open the interactive 3×3 cube and try the sequence R U R′ U′.",
+        "Cube Lab. Mở Rubik 3×3 để thử chuỗi xoay R U R′ U′.",
+        { webp: true, scene: "cube" },
       ),
       chart,
       "## " + title,
@@ -132,12 +135,15 @@ for (const vi of [false, true]) {
         "I also build small robots with ESP32 boards and experiment with computer vision using OpenCV and PyTorch.",
         "Mình còn lắp robot nhỏ với ESP32 và thử nghiệm thị giác máy tính bằng OpenCV và PyTorch.",
       ),
+      picture(
+        activity + "snake" + (vi ? "-vi" : ""),
+        t(
+          "Purple snake collecting my GitHub contributions.",
+          "Rắn tím đi qua các ngày mình đóng góp trên GitHub.",
+        ),
+      ),
     ].join("\n\n") + "\n";
-  if (
-    /<details|<summary|\x60\x60\x60stl|activity\/snake|\/threejs\//.test(
-      content,
-    )
-  )
+  if (/<details|<summary|\x60\x60\x60stl/.test(content))
     throw Error("The profile should show both scenes directly.");
   writeFileSync(vi ? "README.vi.md" : "README.md", content);
 }

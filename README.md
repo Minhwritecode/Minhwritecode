@@ -17,17 +17,21 @@
 
 I’m a speedcuber. I built a [camera-based cube solver](https://github.com/Minhwritecode/Rubik-s-cube-Solver) and turned my GitHub activity into a city. Each tower is one day.
 
+<a href="https://minhwritecode.github.io/Minhwritecode/threejs/#cube">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/lab-dark-still.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lab-light-still.webp">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/lab-dark.webp">
-  <img alt="Cube Lab. A 3×3 cube performing the four moves R U R′ U′ six times." width="100%" src="./assets/lab-light.webp">
+  <img alt="Cube Lab. Open the interactive 3×3 cube and try the sequence R U R′ U′." width="100%" src="./assets/lab-light.webp">
 </picture>
+</a>
 
+<a href="https://minhwritecode.github.io/Minhwritecode/threejs/#city">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/stats-dark.svg">
-  <img alt="Commit City. Each tower represents one day of public GitHub contributions." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/stats-light.svg">
+  <img alt="Commit City. Open the 3D city to explore individual contribution dates." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/stats-light.svg">
 </picture>
+</a>
 
 ## Selected projects
 
@@ -49,3 +53,8 @@ I’m a speedcuber. I built a [camera-based cube solver](https://github.com/Minh
 </picture>
 
 I also build small robots with ESP32 boards and experiment with computer vision using OpenCV and PyTorch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-dark.svg">
+  <img alt="Purple snake collecting my GitHub contributions." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-light.svg">
+</picture>

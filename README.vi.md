@@ -17,17 +17,21 @@
 
 Mình mê giải Rubik tốc độ nên đã làm [ứng dụng giải Rubik bằng camera](https://github.com/Minhwritecode/Rubik-s-cube-Solver) và dựng một thành phố từ lịch GitHub. Mỗi tòa nhà ứng với một ngày.
 
+<a href="https://minhwritecode.github.io/Minhwritecode/threejs/#cube">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/lab-dark-still.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lab-light-still.webp">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/lab-dark.webp">
-  <img alt="Khối Rubik 3×3 thực hiện sáu lần chuỗi bốn bước R U R′ U′." width="100%" src="./assets/lab-light.webp">
+  <img alt="Cube Lab. Mở Rubik 3×3 để thử chuỗi xoay R U R′ U′." width="100%" src="./assets/lab-light.webp">
 </picture>
+</a>
 
+<a href="https://minhwritecode.github.io/Minhwritecode/threejs/#city">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/stats-vi-dark.svg">
-  <img alt="Thành phố đóng góp. Mỗi tòa nhà ứng với một ngày trên GitHub." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/stats-vi-light.svg">
+  <img alt="Commit City. Mở thành phố 3D để xem số lượt đóng góp từng ngày." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/stats-vi-light.svg">
 </picture>
+</a>
 
 ## Dự án nổi bật
 
@@ -49,3 +53,8 @@ Mình mê giải Rubik tốc độ nên đã làm [ứng dụng giải Rubik b�
 </picture>
 
 Mình còn lắp robot nhỏ với ESP32 và thử nghiệm thị giác máy tính bằng OpenCV và PyTorch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-vi-dark.svg">
+  <img alt="Rắn tím đi qua các ngày mình đóng góp trên GitHub." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-vi-light.svg">
+</picture>
