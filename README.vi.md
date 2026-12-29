@@ -53,8 +53,3 @@ Mình mê giải Rubik tốc độ nên đã làm [ứng dụng giải Rubik b�
 </picture>
 
 Mình còn lắp robot nhỏ với ESP32 và thử nghiệm thị giác máy tính bằng OpenCV và PyTorch.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-vi-dark.svg">
-  <img alt="Rắn tím đi qua các ngày mình đóng góp trên GitHub." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-vi-light.svg">
-</picture>

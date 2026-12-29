@@ -32,7 +32,7 @@ The artwork is checked in. Only rerun its generators when the design changes. Th
 
 [Profile activity](https://github.com/Minhwritecode/Minhwritecode/actions/workflows/activity.yml) runs daily at 20:17 UTC (03:17 in Da Nang the following day). It also runs when its generators or workflow change and supports manual runs.
 
-GitHub GraphQL supplies public contribution dates and counts. [Platane/snk v3.5.0](https://github.com/Platane/snk/tree/v3.5.0) supplies the snake path. The workflow uses the repository token to commit only generated SVGs and calendar data to [activity](https://github.com/Minhwritecode/Minhwritecode/tree/activity). The last successful files remain available if a refresh fails. Each README ends with a short animation of the snake collecting contribution squares. The strip uses public data and leaves GitHub’s native contribution calendar untouched.
+GitHub GraphQL supplies public contribution dates and counts. The workflow uses the repository token to commit only generated SVGs and calendar data to [activity](https://github.com/Minhwritecode/Minhwritecode/tree/activity). The last successful files remain available if a refresh fails. The standalone [Platane/snk](https://github.com/Platane/snk/tree/v3.5.0) animations stay on that branch. Both READMEs omit the extra grid to keep GitHub’s own contribution calendar below the pinned projects as the only calendar on the page.
 
 The offline view uses a snapshot. Refresh it before committing the snapshot and lab bundle.
 

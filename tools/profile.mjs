@@ -135,13 +135,6 @@ for (const vi of [false, true]) {
         "I also build small robots with ESP32 boards and experiment with computer vision using OpenCV and PyTorch.",
         "Mình còn lắp robot nhỏ với ESP32 và thử nghiệm thị giác máy tính bằng OpenCV và PyTorch.",
       ),
-      picture(
-        activity + "snake" + (vi ? "-vi" : ""),
-        t(
-          "Purple snake collecting my GitHub contributions.",
-          "Rắn tím đi qua các ngày mình đóng góp trên GitHub.",
-        ),
-      ),
     ].join("\n\n") + "\n";
   if (/<details|<summary|\x60\x60\x60stl/.test(content))
     throw Error("The profile should show both scenes directly.");

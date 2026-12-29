@@ -53,8 +53,3 @@ I’m a speedcuber. I built a [camera-based cube solver](https://github.com/Minh
 </picture>
 
 I also build small robots with ESP32 boards and experiment with computer vision using OpenCV and PyTorch.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-dark.svg">
-  <img alt="Purple snake collecting my GitHub contributions." width="100%" src="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/snake-light.svg">
-</picture>

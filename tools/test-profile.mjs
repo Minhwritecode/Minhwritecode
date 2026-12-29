@@ -7,7 +7,8 @@ const { days } = JSON.parse(read("threejs/snapshot.json"));
 for (const vi of [false, true]) {
   const md = read(vi ? "README.vi.md" : "README.md");
   assert.doesNotMatch(md, /<details|<summary|\x60\x60\x60stl/);
-  assert.equal(md.match(/<picture>/g).length, 5);
+  assert.doesNotMatch(md, /activity\/snake|contribution-calendar|github-contribution-grid/i);
+  assert.equal(md.match(/<picture>/g).length, 4);
   const suffix = vi ? "-vi" : "";
   const links = [
     ...md.matchAll(
@@ -29,7 +30,6 @@ for (const vi of [false, true]) {
             : "activity/stats" + suffix + "-" + tone + ".svg",
         ),
       );
-      assert(md.includes("activity/snake" + suffix + "-" + tone + ".svg"));
     }
   }
   for (const match of md.matchAll(/src(?:set)?="(\.\/assets\/[^"]+)"/g))
