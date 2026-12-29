@@ -28,7 +28,7 @@ for (const vi of [false, true]) {
   );
   assert(
     md.includes(
-      'href="https://github.com/Minhwritecode/Minhwritecode/raw/refs/heads/main/assets/Dinh-Tran-Tien-Minh-CV.pdf"',
+      'href="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/main/assets/Dinh-Tran-Tien-Minh-CV.pdf"',
     ),
   );
   assert(md.includes("assets/cv-" + lang + ".svg"));

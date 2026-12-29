@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://minhwritecode.github.io/MichaelDev_Portfolio/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/michael0308/"><strong>LinkedIn</strong></a> &nbsp;
-  <a href="https://github.com/Minhwritecode/Minhwritecode/raw/refs/heads/main/assets/Dinh-Tran-Tien-Minh-CV.pdf"><img height="32" align="middle" alt="Download CV (PDF)" src="./assets/cv-en.svg"></a> &nbsp;
+  <a href="https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/main/assets/Dinh-Tran-Tien-Minh-CV.pdf"><img height="32" align="middle" alt="Download CV (PDF)" src="./assets/cv-en.svg"></a> &nbsp;
   <a href="https://github.com/Minhwritecode/Minhwritecode/blob/main/README.vi.md"><strong>Tiếng Việt</strong></a>
 </p>
 

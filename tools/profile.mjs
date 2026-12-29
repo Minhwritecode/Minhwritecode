@@ -9,8 +9,7 @@ import {
 const github = "https://github.com/Minhwritecode";
 const portfolio = "https://minhwritecode.github.io/MichaelDev_Portfolio/";
 const cv =
-  github +
-  "/Minhwritecode/raw/refs/heads/main/assets/Dinh-Tran-Tien-Minh-CV.pdf";
+  "https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/main/assets/Dinh-Tran-Tien-Minh-CV.pdf";
 const lab = "https://minhwritecode.github.io/Minhwritecode/threejs/";
 const activity =
   "https://raw.githubusercontent.com/Minhwritecode/Minhwritecode/activity/";
