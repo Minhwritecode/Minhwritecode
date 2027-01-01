@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="480" viewBox="0 0 1200 480" role="img" font-family="system-ui,Arial,sans-serif" fill="#102843">
- <title>Commit City · 28/12/2025 – 31/12/2026 · 430 lượt đóng góp</title>
+ <title>Commit City · 28/12/2025 – 01/01/2027 · 430 lượt đóng góp</title>
  <defs>
  <radialGradient id="light"><stop stop-color="#b9e5f8"/><stop offset="1" stop-color="#e4f1fe"/></radialGradient>
  <pattern id="dots" width="29" height="29" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#478bb5" opacity=".29"/></pattern>
@@ -21,10 +21,10 @@
  <text x="708" y="94" font-size="20" fill="#007966" letter-spacing="2.3" xml:space="preserve">02   /   HOẠT ĐỘNG GITHUB</text></g>
  <text x="703" y="185" font-size="73" font-weight="750" letter-spacing="-4">Commit City<tspan fill="#007966">.</tspan></text>
  <text x="706" y="263" font-weight="700" font-size="56" letter-spacing="-2">430<tspan dx="15" font-weight="500" font-size="27" letter-spacing="-.5" fill="#415e7d">lượt đóng góp</tspan></text>
- <text x="708" y="305" font-size="20" fill="#415e7d" font-family="ui-monospace,Menlo,monospace">28/12/2025 – 31/12/2026</text>
+ <text x="708" y="305" font-size="20" fill="#415e7d" font-family="ui-monospace,Menlo,monospace">28/12/2025 – 01/01/2027</text>
  <g transform="translate(710 350)">
  <rect y="-3" width="436" height="6" rx="3" fill="#bccfe3"/>
- <rect y="-3" width="400.46" height="6" rx="3" fill="#007966"/>
- <circle cx="400.46" r="9" fill="#ffab58" stroke="#f5f9ff" stroke-width="2.2"/>
+ <rect y="-3" width="399.37" height="6" rx="3" fill="#007966"/>
+ <circle cx="399.37" r="9" fill="#ffab58" stroke="#f5f9ff" stroke-width="2.2"/>
  <text y="53" font-size="20" font-weight="550" fill="#007966">Cao nhất · 01/12/2026  ·  31 lượt đóng góp</text></g>
  </svg>
